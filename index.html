@@ -235,26 +235,9 @@ font-size:18px;
 outline:none;
 margin-top:20px;
 text-transform:uppercase;
-box-shadow:inset 0 0 20px #00ff9c08;
 }
 
-input:focus{
-box-shadow:var(--glow);
-}
-
-.progress{
-height:2px;
-background:#123;
-margin-top:30px;
-}
-
-.progress div{
-height:100%;
-width:20%;
-background:var(--green);
-box-shadow:var(--glow);
-transition:.3s;
-}
+input:focus{box-shadow:var(--glow)}
 
 .countdown{
 display:grid;
@@ -373,16 +356,16 @@ button{padding:12px}
 <div class="status">● SYSTEM ONLINE</div>
 </header>
 
-<!-- PERSONALIZED WELCOME SCREEN -->
+<!-- PERSONALIZED WELCOME -->
 <div id="welcome">
 <div class="welcomeBox">
 <div class="small">SECURE SYSTEM // IDENTIFICATION</div>
-
 <h1>WHO ARE<br><span class="highlight">YOU?</span></h1>
-
 <p>Enter your name to access the system.</p>
 
-<input id="username" type="text" placeholder="ENTER YOUR NAME..." maxlength="30" autocomplete="off">
+<input id="username" type="text"
+placeholder="ENTER YOUR NAME..."
+maxlength="30" autocomplete="off">
 
 <div id="welcomeMessage"></div>
 <div id="welcomeError"></div>
@@ -391,32 +374,40 @@ button{padding:12px}
 <button onclick="checkName()">VERIFY IDENTITY →</button>
 </div>
 
-<div class="small" style="margin-top:30px">AUTHORIZED USERS ONLY // ALIYAN 2011</div>
+<div class="small" style="margin-top:30px">
+AUTHORIZED USERS ONLY // ALIYAN 2011
+</div>
 </div>
 </div>
 
 <div class="pages">
 
+<!-- PAGE 1 -->
 <section class="page active">
 <div class="small">01 / SYSTEM BOOT</div>
 <h1>WELCOME TO<br><span class="highlight">THE UNKNOWN.</span></h1>
 <p>Initializing midnight protocol...</p>
+
 <div class="terminal">
 > Establishing secure connection<br>
 > Loading identity database<br>
 > Access granted: ALIYAN
 </div>
+
 <p>A new chapter is waiting to be unlocked.</p>
+
 <div class="btns">
 <button onclick="next()">INITIALIZE SYSTEM →</button>
 <button onclick="toggleFull()">⛶ FULLSCREEN</button>
 </div>
 </section>
 
+<!-- PAGE 2 -->
 <section class="page">
 <div class="small">02 / IDENTITY SCAN</div>
 <h2>SUBJECT IDENTIFIED</h2>
 <h1>ALIYAN</h1>
+
 <div class="terminal">
 NAME: ALIYAN<br>
 BORN: 2011<br>
@@ -424,39 +415,51 @@ CLASS: ETHICAL HACKER<br>
 STATUS: FUTURE LEGEND<br>
 ACCESS: AUTHORIZED
 </div>
-<p>Not just another user.<br>
+
+<p>
+Not just another user.<br>
 A curious mind exploring the digital universe.<br>
-Learning. Creating. Protecting.</p>
+Learning. Creating. Protecting.
+</p>
+
 <div class="btns">
 <button onclick="prev()">← BACK</button>
 <button onclick="next()">NEXT →</button>
 </div>
 </section>
 
+<!-- PAGE 3 -->
 <section class="page">
 <div class="small">03 / MISSION ARCHIVE</div>
 <h2>THE ETHICAL HACKER</h2>
 <h1>THINK DIFFERENT.<br>CODE SMART.</h1>
+
 <div class="terminal">
 [ MISSION 01 ] Learn the digital world<br>
 [ MISSION 02 ] Protect systems & privacy<br>
 [ MISSION 03 ] Build something incredible<br>
 [ MISSION 04 ] Use knowledge responsibly
 </div>
-<p>The real power isn't breaking things.<br>
+
+<p>
+The real power isn't breaking things.<br>
 It's understanding them, securing them,<br>
-and making the future better.</p>
+and making the future better.
+</p>
+
 <div class="btns">
 <button onclick="prev()">← BACK</button>
 <button onclick="next()">NEXT →</button>
 </div>
 </section>
 
+<!-- PAGE 4 COUNTDOWN -->
 <section class="page">
-<div class="small">04 / MIDNIGHT COUNTDOWN</div>
+<div class="small">04 / BIRTHDAY COUNTDOWN</div>
 <h2>THE CLOCK IS TICKING</h2>
 <h1>UNTIL MIDNIGHT</h1>
-<p>System unlocks at 00:00 Pakistan Standard Time.</p>
+
+<p>Target: 12 October 2027 // 00:00 Pakistan Time</p>
 
 <div class="countdown">
 <div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
@@ -465,8 +468,8 @@ and making the future better.</p>
 <div class="timebox"><strong id="secs">00</strong><span>SECONDS</span></div>
 </div>
 
-<p id="unlock">Waiting for midnight signal...</p>
-<div id="soundStatus">SOUND: READY — CLICK START TO ENABLE</div>
+<p id="unlock">Waiting for birthday signal...</p>
+<div id="soundStatus">SOUND: READY — CLICK ENABLE SOUND</div>
 
 <div class="btns">
 <button onclick="prev()">← BACK</button>
@@ -475,21 +478,29 @@ and making the future better.</p>
 </div>
 </section>
 
+<!-- PAGE 5 -->
 <section class="page">
 <div class="small">05 / FINAL ACCESS GRANTED</div>
-<h1 id="finalTitle">MIDNIGHT<br><span class="highlight">PROTOCOL.</span></h1>
+
+<h1 id="finalTitle">
+BIRTHDAY<br><span class="highlight">PROTOCOL.</span>
+</h1>
+
 <p id="finalMessage">
 The system is ready.<br>
 The countdown is live.<br>
 A new chapter awaits ALIYAN.
 </p>
+
 <div class="terminal">
 > USER: ALIYAN<br>
 > BIRTH YEAR: 2011<br>
 > MODE: ETHICAL HACKER<br>
-> STATUS: UNSTOPPABLE CURIOSITY
+> STATUS: FUTURE LEGEND
 </div>
+
 <h2>WELCOME TO YOUR NEXT CHAPTER.</h2>
+
 <div class="btns">
 <button onclick="prev()">← BACK</button>
 <button onclick="restart()">RESTART SYSTEM ↻</button>
@@ -505,6 +516,7 @@ A new chapter awaits ALIYAN.
 </footer>
 
 <script>
+
 // MATRIX BACKGROUND
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
@@ -535,7 +547,7 @@ setupMatrix();
 window.addEventListener("resize",setupMatrix);
 setInterval(drawMatrix,50);
 
-// NAME CHECK
+// PERSONALIZED NAME WELCOME
 function checkName(){
 const input=document.getElementById("username");
 const name=input.value.trim().toUpperCase();
@@ -571,12 +583,11 @@ startSound();
 },1800);
 }
 
-// ENTER KEY
 document.getElementById("username").addEventListener("keydown",function(e){
 if(e.key==="Enter")checkName();
 });
 
-// NAVIGATION
+// PAGE NAVIGATION
 let current=0;
 const pages=document.querySelectorAll(".page");
 
@@ -613,9 +624,10 @@ document.exitFullscreen?.();
 }
 }
 
-// COUNTDOWN TO TONIGHT'S MIDNIGHT
+// LIVE COUNTDOWN TO OCTOBER 12, 2027
 function updateTimer(){
-const target=new Date("2027-01-01T00:00:00+05:00").getTime();
+
+const target=new Date("2027-10-12T00:00:00+05:00").getTime();
 const now=Date.now();
 let distance=target-now;
 
@@ -623,10 +635,16 @@ if(distance<=0){
 ["days","hours","mins","secs"].forEach(id=>{
 document.getElementById(id).textContent="00";
 });
-document.getElementById("unlock").textContent="MIDNIGHT UNLOCKED // ACCESS GRANTED";
-document.getElementById("finalTitle").innerHTML="MIDNIGHT<br><span class='highlight'>UNLOCKED.</span>";
+
+document.getElementById("unlock").textContent=
+"BIRTHDAY UNLOCKED // ACCESS GRANTED";
+
+document.getElementById("finalTitle").innerHTML=
+"HAPPY<br><span class='highlight'>BIRTHDAY ALIYAN!</span>";
+
 document.getElementById("finalMessage").innerHTML=
-"12:00 AM reached.<br>Welcome to the new chapter, ALIYAN.";
+"12 October has arrived!<br>Welcome to your next chapter, ALIYAN.<br>Keep learning, building and dreaming.";
+
 return;
 }
 
@@ -650,9 +668,14 @@ let soundEnabled=false;
 
 function startSound(){
 if(soundEnabled)return;
+
 audioCtx=new (window.AudioContext||window.webkitAudioContext)();
 audioCtx.resume();
 soundEnabled=true;
+
+document.getElementById("soundStatus").textContent=
+"SOUND: LIVE // SOFT TICK ENABLED";
+
 tick();
 }
 
@@ -671,13 +694,13 @@ gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.11);
 
 osc.connect(gain);
 gain.connect(audioCtx.destination);
+
 osc.start();
 osc.stop(audioCtx.currentTime+0.12);
 
 setTimeout(tick,1000);
 }
-</script>
 
+</script>
 </body>
 </html>
-s

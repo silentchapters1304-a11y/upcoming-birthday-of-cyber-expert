@@ -4,16 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALIYAN // BIRTHDAY SYSTEM</title>
+<title>ALIYAN // CYBER BIRTHDAY</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap');
-
-:root {
-  --green: #00ff9c;
-  --blue: #00c8ff;
-  --bg: #030607;
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600;700&display=swap');
 
 * {
   margin: 0;
@@ -21,123 +15,123 @@
   box-sizing: border-box;
 }
 
+:root {
+  --green: #00ff9c;
+  --blue: #00d9ff;
+  --dark: #020609;
+}
+
 body {
-  background: var(--bg);
-  color: white;
-  font-family: Poppins, sans-serif;
+  background: var(--dark);
+  color: #eafff7;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 canvas#matrix {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: -3;
-  opacity: .17;
+  opacity: 0.16;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
   background:
-    radial-gradient(circle at 20% 20%, #003d2b66, transparent 40%),
-    radial-gradient(circle at 80% 80%, #001f4666, transparent 45%),
-    linear-gradient(#020607ee, #020607dd);
+    radial-gradient(circle at 50% 50%, #003d2c33, transparent 60%),
+    linear-gradient(135deg, #020609, #03121b, #010403);
+  z-index: -4;
 }
 
-.scanlines {
+body::after {
+  content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 10;
-  opacity: .12;
   background: repeating-linear-gradient(
-    to bottom,
     transparent 0px,
     transparent 3px,
-    #00ff9c22 4px
+    #00ff9c08 4px
   );
 }
 
-.topbar {
+header {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100%;
   padding: 18px 25px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 20;
-  background: #020607aa;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #00ff9c33;
+  background: #020609aa;
+  border-bottom: 1px solid #00ff9c22;
+  backdrop-filter: blur(12px);
 }
 
 .logo {
-  font-family: Orbitron, monospace;
+  font-family: Orbitron, sans-serif;
   font-size: 13px;
   color: var(--green);
   letter-spacing: 3px;
+  text-shadow: 0 0 12px var(--green);
 }
 
 .status {
-  font-size: 11px;
-  color: #8effc9;
-}
-
-button {
-  font-family: Orbitron, monospace;
-  cursor: pointer;
-  transition: .25s;
+  font-size: 13px;
+  color: var(--blue);
+  letter-spacing: 2px;
 }
 
 #fullscreenBtn {
   position: fixed;
   top: 75px;
-  right: 18px;
+  right: 20px;
   z-index: 999;
-  padding: 11px 16px;
+  padding: 12px 18px;
   color: var(--green);
-  background: #03100bcc;
+  background: #00140e;
   border: 1px solid var(--green);
   border-radius: 8px;
-  box-shadow: 0 0 15px #00ff9c33;
+  font-family: Orbitron, sans-serif;
   font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ff9c33;
 }
 
 #fullscreenBtn:hover {
   background: var(--green);
-  color: black;
-  box-shadow: 0 0 25px var(--green);
+  color: #000;
+  box-shadow: 0 0 30px var(--green);
 }
 
-.container {
+main {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 100px 20px 50px;
+  justify-content: center;
+  padding: 80px 20px 70px;
 }
 
 .page {
   display: none;
   width: 100%;
-  max-width: 850px;
+  max-width: 900px;
   text-align: center;
-  animation: appear .8s ease;
+  animation: reveal .7s ease;
 }
 
 .page.active {
   display: block;
 }
 
-@keyframes appear {
+@keyframes reveal {
   from {
     opacity: 0;
     transform: translateY(25px);
@@ -148,244 +142,218 @@ button {
   }
 }
 
-.tag {
+.small {
   color: var(--green);
-  font-family: Orbitron, monospace;
+  font-family: Orbitron, sans-serif;
   font-size: 12px;
   letter-spacing: 4px;
   margin-bottom: 25px;
 }
 
 h1 {
-  font-family: Orbitron, monospace;
-  font-size: clamp(30px, 7vw, 68px);
-  color: var(--green);
-  text-shadow: 0 0 20px #00ff9c66;
-  margin-bottom: 20px;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(30px, 7vw, 75px);
+  line-height: 1.2;
+  color: white;
+  text-shadow: 0 0 25px #00ff9c44;
 }
 
-h2 {
-  font-family: Orbitron, monospace;
-  font-size: clamp(20px, 4vw, 35px);
-  color: var(--blue);
-  margin-bottom: 25px;
+.glow {
+  color: var(--green);
+  text-shadow: 0 0 15px var(--green), 0 0 45px #00ff9c55;
 }
 
 p {
-  color: #b9c9c6;
-  line-height: 1.8;
-  margin: 12px 0;
+  font-size: 22px;
+  color: #a5c8bd;
+  margin-top: 22px;
+  line-height: 1.5;
 }
 
 .panel {
-  background: #071411cc;
-  border: 1px solid #00ff9c44;
-  border-radius: 18px;
-  padding: 35px 25px;
-  margin: 20px auto;
-  max-width: 650px;
-  box-shadow: 0 0 40px #00ff9c0d;
-  backdrop-filter: blur(12px);
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #03120ecc;
+  border: 1px solid #00ff9c55;
+  border-radius: 15px;
+  box-shadow: 0 0 35px #00ff9c12, inset 0 0 25px #00ff9c08;
+  backdrop-filter: blur(10px);
 }
 
 input {
   width: 100%;
   max-width: 400px;
-  padding: 15px;
-  margin: 20px 0;
-  background: #020807;
-  border: 1px solid #00ff9c66;
-  color: var(--green);
+  padding: 16px;
+  margin: 25px 0 15px;
+  background: #000;
+  border: 1px solid var(--green);
   border-radius: 8px;
-  outline: none;
-  font-family: Orbitron, monospace;
+  color: var(--green);
+  font-family: Orbitron, sans-serif;
   text-align: center;
+  outline: none;
+  font-size: 15px;
 }
 
 input:focus {
   box-shadow: 0 0 20px #00ff9c44;
 }
 
-.mainbtn {
-  padding: 14px 25px;
+button {
+  cursor: pointer;
+}
+
+.action {
+  padding: 14px 28px;
   background: transparent;
   color: var(--green);
   border: 1px solid var(--green);
-  border-radius: 8px;
+  border-radius: 7px;
+  font-family: Orbitron, sans-serif;
+  letter-spacing: 1px;
   font-size: 12px;
-  margin: 10px;
+  margin: 8px;
+  transition: .3s;
 }
 
-.mainbtn:hover {
-  background: var(--green);
-  color: #020607;
-  box-shadow: 0 0 25px #00ff9c88;
-}
-
-.bluebtn {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.bluebtn:hover {
-  background: var(--blue);
+.action:hover {
   color: black;
+  background: var(--green);
+  box-shadow: 0 0 25px #00ff9c77;
+}
+
+.blue {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.blue:hover {
+  background: var(--blue);
+  box-shadow: 0 0 25px #00d9ff77;
 }
 
 .hacker {
   width: 170px;
-  height: 170px;
-  margin: 0 auto 25px;
+  height: 180px;
+  margin: 30px auto;
   position: relative;
-  border-radius: 50%;
-  background: radial-gradient(circle, #112e2a, #030607 70%);
-  border: 1px solid #00ff9c55;
-  box-shadow: 0 0 35px #00ff9c22;
   animation: float 4s ease-in-out infinite;
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
+  0%,100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
+}
+
+.hood {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  top: 0;
+  left: 5px;
+  border-radius: 48% 48% 35% 35%;
+  background: linear-gradient(145deg, #18252c, #030607 70%);
+  border: 1px solid #00ff9c44;
+  box-shadow: 0 0 25px #00ff9c18;
 }
 
 .mask {
   position: absolute;
-  width: 100px;
-  height: 115px;
-  left: 35px;
-  top: 25px;
-  background: linear-gradient(145deg, #273c40, #060a0b);
-  border-radius: 45% 45% 35% 35%;
-  border: 1px solid #00ff9c55;
-}
-
-.mask::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 40px;
-  width: 70px;
-  height: 12px;
-  background: #020607;
-  box-shadow: 0 0 12px #00ff9c33;
+  top: 60px;
+  left: 24px;
+  width: 122px;
+  height: 65px;
+  background: #010304;
+  clip-path: polygon(0 0,100% 0,80% 100%,20% 100%);
 }
 
 .eye {
   position: absolute;
-  top: 43px;
-  width: 20px;
-  height: 5px;
+  top: 80px;
+  width: 37px;
+  height: 8px;
   background: var(--green);
-  box-shadow: 0 0 15px var(--green);
+  filter: drop-shadow(0 0 10px var(--green));
+  transform: skew(-20deg);
 }
 
-.eye.left { left: 18px; }
-.eye.right { right: 18px; }
+.eye.left { left: 42px; }
+.eye.right { right: 42px; }
 
-.hood {
-  position: absolute;
-  inset: 10px;
-  border-radius: 50%;
-  border: 1px solid #00ff9c22;
-}
-
-.terminal {
-  color: var(--green);
-  text-align: left;
-  font-family: monospace;
-  line-height: 2;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.glitch {
-  animation: glitch 3s infinite;
-}
-
-@keyframes glitch {
-  0%, 90%, 100% { text-shadow: 0 0 20px #00ff9c66; }
-  92% { text-shadow: 3px 0 #ff0055, -3px 0 #00c8ff; }
-  94% { text-shadow: -3px 0 #ff0055, 3px 0 #00c8ff; }
-}
-
-.countdown {
+.counter {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 30px 0;
+  gap: 12px;
+  margin: 35px 0;
 }
 
 .timebox {
-  background: #04110d;
-  border: 1px solid #00ff9c44;
-  border-radius: 12px;
-  padding: 20px 8px;
+  padding: 20px 5px;
+  background: #00150e;
+  border: 1px solid #00ff9c55;
+  border-radius: 10px;
+  box-shadow: inset 0 0 20px #00ff9c0b;
 }
 
 .timebox strong {
   display: block;
-  font-family: Orbitron, monospace;
-  font-size: clamp(18px, 4vw, 30px);
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(18px, 4vw, 35px);
   color: var(--green);
+  text-shadow: 0 0 15px #00ff9c66;
 }
 
 .timebox span {
-  font-size: 10px;
-  color: #9bada6;
-  letter-spacing: 1px;
-}
-
-.progress {
-  width: 100%;
-  height: 5px;
-  background: #10201a;
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 25px 0;
-}
-
-.progress div {
-  height: 100%;
-  width: 0%;
-  background: var(--green);
-  box-shadow: 0 0 15px var(--green);
-  transition: width 1s;
-}
-
-.navigation {
-  position: fixed;
-  bottom: 20px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  z-index: 20;
-}
-
-#pageNumber {
-  color: #8ba79a;
-  font-family: Orbitron, monospace;
+  display: block;
+  margin-top: 10px;
+  color: #85b7a4;
   font-size: 11px;
-  margin: 5px;
-}
-
-.footer {
-  color: #50655b;
-  font-size: 10px;
-  margin-top: 25px;
   letter-spacing: 2px;
 }
 
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  z-index: 20;
+  background: #020609bb;
+  border-top: 1px solid #00ff9c22;
+}
+
+#pageNumber {
+  color: #709b8b;
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+}
+
 @media(max-width:600px) {
-  .topbar { padding: 14px; }
-  .logo { font-size: 10px; letter-spacing: 1px; }
-  .status { font-size: 9px; }
-  .panel { padding: 25px 15px; }
-  .countdown { gap: 5px; }
-  .timebox { padding: 15px 4px; }
-  .timebox span { font-size: 8px; }
-  .navigation { bottom: 10px; }
-  .mainbtn { padding: 12px 18px; }
+  .counter {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .panel {
+    padding: 20px 12px;
+  }
+  p {
+    font-size: 18px;
+  }
+  header {
+    padding: 15px;
+  }
+  .logo {
+    font-size: 10px;
+  }
+  #fullscreenBtn {
+    top: 65px;
+    right: 10px;
+    padding: 9px 12px;
+  }
 }
 </style>
 </head>
@@ -393,116 +361,78 @@ input:focus {
 <body>
 
 <canvas id="matrix"></canvas>
-<div class="scanlines"></div>
 
-<header class="topbar">
+<header>
   <div class="logo">ALIYAN // CYBER SYSTEM</div>
   <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <button id="fullscreenBtn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button>
 
-<div class="container">
+<audio id="bgSound" loop>
+  <source src="videoplayback.mp4" type="audio/mp4">
+</audio>
+
+<main>
 
 <!-- PAGE 1 -->
 <section class="page active" id="page1">
-  <div class="tag">SECURE ACCESS TERMINAL</div>
+  <div class="small">SECURE ACCESS // WELCOME PORTAL</div>
+  <h1>IDENTIFY<br><span class="glow">YOURSELF</span></h1>
 
   <div class="hacker">
     <div class="hood"></div>
-    <div class="mask">
-      <div class="eye left"></div>
-      <div class="eye right"></div>
-    </div>
+    <div class="mask"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
   </div>
-
-  <h1 class="glitch">WELCOME</h1>
-  <p>A special birthday system has been created.</p>
-  <p>Enter your name to unlock your personal message.</p>
 
   <div class="panel">
-    <div class="terminal">
-      &gt; SYSTEM INITIALIZED<br>
-      &gt; IDENTITY VERIFICATION REQUIRED<br>
-      &gt; WAITING FOR USER INPUT...
-    </div>
-
-    <input id="username" type="text" placeholder="ENTER YOUR NAME">
-
+    <p>System is waiting for your identity...</p>
+    <input id="visitorName" type="text" placeholder="ENTER YOUR NAME">
     <br>
-    <button class="mainbtn" onclick="unlock()">ACCESS SYSTEM →</button>
-    <p id="error" style="color:#ff5577"></p>
+    <button class="action" onclick="enterSystem()">ACCESS SYSTEM →</button>
+    <p id="error" style="color:#ff5555;font-size:15px"></p>
   </div>
-
-  <div class="footer">AUTHORIZED BIRTHDAY ACCESS ONLY</div>
 </section>
 
 <!-- PAGE 2 -->
 <section class="page" id="page2">
-  <div class="tag">IDENTITY VERIFIED</div>
-
-  <div class="hacker">
-    <div class="hood"></div>
-    <div class="mask">
+  <div class="small">IDENTITY VERIFIED // ACCESS GRANTED</div>
+  <h1 id="welcomeTitle">WELCOME</h1>
+  <div class="panel">
+    <div class="hacker">
+      <div class="hood"></div>
+      <div class="mask"></div>
       <div class="eye left"></div>
       <div class="eye right"></div>
     </div>
+    <p id="welcomeMessage">Your access has been granted.</p>
+    <p>Welcome to Aliyan's cyber universe.</p>
   </div>
-
-  <h1 id="welcomeTitle">ACCESS GRANTED</h1>
-
-  <div class="panel">
-    <h2 id="personalTitle">WELCOME</h2>
-    <p id="personalMessage">
-      You have entered the birthday system.
-    </p>
-    <p>Hope this little surprise makes you smile. ✨</p>
-  </div>
-
-  <button class="mainbtn" onclick="nextPage()">CONTINUE →</button>
 </section>
 
 <!-- PAGE 3 -->
 <section class="page" id="page3">
-  <div class="tag">THE PERSON BEHIND THE SYSTEM</div>
-
-  <h1 class="glitch">ALIYAN</h1>
-  <h2>FUTURE ETHICAL HACKER</h2>
-
+  <div class="small">PERSONAL PROFILE // DECRYPTED</div>
+  <h1>THE FUTURE<br><span class="glow">ETHICAL HACKER</span></h1>
   <div class="panel">
-    <p>
-      Some people create memories.<br>
-      Some people create stories.<br>
-      And some people are busy building their own future.
-    </p>
-
-    <p>
-      This is a little cyber-themed birthday project
-      made with code, creativity and a lot of effort.
-    </p>
-
-    <div class="terminal">
-      &gt; CREATIVITY: ACTIVE<br>
-      &gt; DREAMS: LOADING...<br>
-      &gt; FUTURE: UNLOCKED
-    </div>
+    <p>Identity: ALIYAN</p>
+    <p>Born: 12 OCTOBER 2011</p>
+    <p>Mission: LEARN • BUILD • CREATE</p>
+    <p>Knowledge is the ultimate power.</p>
   </div>
-
-  <button class="mainbtn" onclick="nextPage()">NEXT PAGE →</button>
 </section>
 
 <!-- PAGE 4 -->
 <section class="page" id="page4">
-  <div class="tag">COUNTDOWN INITIALIZED</div>
-
-  <h1>THE NEXT LEVEL</h1>
-  <h2>ALIYAN'S BIRTHDAY</h2>
+  <div class="small">BIRTHDAY COUNTDOWN // LIVE SYSTEM</div>
+  <h1>TIME UNTIL<br><span class="glow">ALIYAN'S DAY</span></h1>
 
   <div class="panel">
-    <p>Target date: 12 OCTOBER 2027</p>
-    <p>Countdown to the next birthday celebration.</p>
+    <p>MISSION DATE // 12 OCTOBER 2027</p>
 
-    <div class="countdown">
+    <div class="counter">
       <div class="timebox">
         <strong id="months">00</strong>
         <span>MONTHS</span>
@@ -525,296 +455,229 @@ input:focus {
       </div>
     </div>
 
-    <div class="progress">
-      <div id="progressBar"></div>
-    </div>
-
-    <div class="terminal">
-      &gt; COUNTDOWN STATUS: RUNNING<br>
-      &gt; TIME IS MOVING FORWARD...
-    </div>
+    <p>Every second brings the next chapter closer.</p>
   </div>
-
-  <button class="mainbtn" onclick="nextPage()">FINAL PAGE →</button>
 </section>
 
 <!-- PAGE 5 -->
 <section class="page" id="page5">
-  <div class="tag">MISSION COMPLETE</div>
-
+  <div class="small">FINAL MESSAGE // SYSTEM COMPLETE</div>
+  <h1>LEVEL UP<br><span class="glow">YOUR FUTURE</span></h1>
   <div class="hacker">
     <div class="hood"></div>
-    <div class="mask">
-      <div class="eye left"></div>
-      <div class="eye right"></div>
-    </div>
+    <div class="mask"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
   </div>
-
-  <h1 class="glitch">LEVEL UP!</h1>
-  <h2>HAPPY BIRTHDAY ALIYAN</h2>
-
   <div class="panel">
-    <p>
-      Another year, another level unlocked.
-    </p>
-
-    <p>
-      May your future be full of happiness,
-      success, amazing memories and big dreams.
-    </p>
-
-    <p>
-      Keep learning, keep creating,
-      and keep being yourself. 💚
-    </p>
-
-    <div class="terminal">
-      &gt; MISSION: COMPLETE<br>
-      &gt; USER: ALIYAN<br>
-      &gt; STATUS: LEGEND IN PROGRESS<br>
-      &gt; SYSTEM SHUTDOWN: CANCELLED
-    </div>
+    <p>Another year. Another level.</p>
+    <p>Stay curious. Keep learning. Build something amazing.</p>
+    <h1 class="glow" style="font-size:30px;margin-top:25px">ALIYAN // 2011</h1>
   </div>
-
-  <button class="mainbtn" onclick="goToPage(1)">RESTART SYSTEM ↻</button>
-
-  <div class="footer">MADE WITH CODE & CREATIVITY</div>
 </section>
 
-</div>
+</main>
 
-<div class="navigation">
-  <button class="mainbtn bluebtn" onclick="prevPage()">← BACK</button>
-  <span id="pageNumber">PAGE 1 / 5</span>
-  <button class="mainbtn" onclick="nextPage()">NEXT →</button>
-</div>
+<footer>
+  <button class="action" onclick="prevPage()">← BACK</button>
+  <span id="pageNumber">PAGE 01 / 05</span>
+  <button class="action blue" onclick="nextPage()">NEXT →</button>
+</footer>
 
 <script>
-// FULLSCREEN
+// PAGE NAVIGATION
+let currentPage = 1;
+const totalPages = 5;
+
+function showPage(n) {
+  if (n < 1 || n > totalPages) return;
+
+  currentPage = n;
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  document.getElementById("page" + n).classList.add("active");
+
+  document.getElementById("pageNumber").textContent =
+    "PAGE " + String(n).padStart(2, "0") + " / 05";
+}
+
+function nextPage() {
+  if (currentPage < totalPages) showPage(currentPage + 1);
+}
+
+function prevPage() {
+  if (currentPage > 1) showPage(currentPage - 1);
+}
+
+// PERSONALIZED WELCOME + SOUND
+function enterSystem() {
+  const name = document.getElementById("visitorName").value.trim();
+
+  if (!name) {
+    document.getElementById("error").textContent =
+      "PLEASE ENTER YOUR NAME FIRST.";
+    return;
+  }
+
+  const n = name.toUpperCase();
+
+  const title = document.getElementById("welcomeTitle");
+  const message = document.getElementById("welcomeMessage");
+
+  if (n === "AYESHA") {
+    title.innerHTML = "MY <span class='glow'>FAVOURITE MAM</span>";
+    message.textContent =
+      "Welcome Mam Ayesha! You are truly special. Thank you for being amazing.";
+  }
+  else if (n === "QASEEM") {
+    title.innerHTML = "WELCOME <span class='glow'>SCIENCE KE SASTE SCIENTIST</span>";
+    message.textContent =
+      "Science lab unlocked! Welcome, Scientist Qaseem.";
+  }
+  else if (n === "NOUMAN" || n === "NOMAN") {
+    title.innerHTML = "WELCOME <span class='glow'>UPCOMING HACKER</span>";
+    message.textContent =
+      "Future hacker detected. Your cyber journey begins now.";
+  }
+  else if (n === "ALIYAN") {
+    title.innerHTML = "WELCOME <span class='glow'>FUTURE ETHICAL HACKER</span>";
+    message.textContent =
+      "Welcome Aliyan! Your own cyber universe is now unlocked.";
+  }
+  else {
+    title.innerHTML = "WELCOME <span class='glow'>" +
+      escapeHTML(name) + "</span>";
+
+    message.textContent =
+      "Identity verified. Welcome to Aliyan's cyber universe!";
+  }
+
+  // Browser audio starts after the visitor clicks
+  const sound = document.getElementById("bgSound");
+  sound.volume = 0.65;
+  sound.play().catch(() => {
+    console.log("Audio playback requires user interaction.");
+  });
+
+  showPage(2);
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+// FULL SCREEN
 function toggleFullscreen() {
   if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {
-      alert("Fullscreen is not supported by this browser.");
-    });
+    document.documentElement.requestFullscreen().catch(() => {});
   } else {
-    document.exitFullscreen();
+    document.exitFullscreen().catch(() => {});
   }
 }
 
 document.addEventListener("fullscreenchange", () => {
-  const btn = document.getElementById("fullscreenBtn");
-  btn.textContent = document.fullscreenElement
-    ? "✕ EXIT FULL SCREEN"
-    : "⛶ FULL SCREEN";
+  document.getElementById("fullscreenBtn").textContent =
+    document.fullscreenElement
+      ? "⛶ EXIT FULL SCREEN"
+      : "⛶ FULL SCREEN";
 });
 
-// PAGE NAVIGATION
-let currentPage = 1;
-
-function goToPage(n) {
-  currentPage = n;
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById("page" + n).classList.add("active");
-  document.getElementById("pageNumber").textContent =
-    "PAGE " + n + " / 5";
-
-  window.scrollTo(0, 0);
-}
-
-function nextPage() {
-  if (currentPage < 5) goToPage(currentPage + 1);
-}
-
-function prevPage() {
-  if (currentPage > 1) goToPage(currentPage - 1);
-}
-
-// PERSONALIZED WELCOME
-function unlock() {
-  const input = document.getElementById("username");
-  const name = input.value.trim();
-  const error = document.getElementById("error");
-
-  if (!name) {
-    error.textContent = "PLEASE ENTER YOUR NAME FIRST.";
-    input.focus();
-    return;
-  }
-
-  const user = name.toUpperCase();
-
-  let title = "WELCOME " + name;
-  let message = "Access granted. Welcome to Aliyan's birthday system!";
-
-  if (user === "AYESHA") {
-    title = "MY FAVOURITE MAM 💚";
-    message =
-      "Welcome Ayesha Mam! This little surprise is for you. " +
-      "Hope it brings a smile to your face. You deserve lots of happiness!";
-  }
-
-  else if (user === "QASEEM") {
-    title = "SCIENCE KE SASTE SCIENTIST 😂";
-    message =
-      "Welcome Qaseem! System detected a highly suspicious scientist. " +
-      "Please don't experiment with this website!";
-  }
-
-  else if (user === "NOUMAN" || user === "NOMAN") {
-    title = "WELCOME UPCOMING HACKER 😎";
-    message =
-      "Access granted, Nouman! Future hacker detected. " +
-      "Keep learning and use your skills for good!";
-  }
-
-  else if (user === "ALIYAN") {
-    title = "WELCOME FUTURE ETHICAL HACKER 💻";
-    message =
-      "Welcome Aliyan! Birthday boy and system owner detected. " +
-      "Your next level is waiting for you!";
-  }
-
-  document.getElementById("welcomeTitle").textContent = "ACCESS GRANTED";
-  document.getElementById("personalTitle").textContent = title;
-  document.getElementById("personalMessage").textContent = message;
-
-  error.textContent = "";
-
-  startSound();
-  goToPage(2);
-}
-
-// SOFT TICK WITH ECHO
-let audioContext;
-let soundStarted = false;
-
-function startSound() {
-  if (soundStarted) return;
-  soundStarted = true;
-
-  try {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
-
-    setInterval(() => {
-      if (!audioContext || audioContext.state !== "running") return;
-
-      const now = audioContext.currentTime;
-
-      function makeTick(time, volume) {
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(500, time);
-        osc.frequency.exponentialRampToValueAtTime(180, time + 0.12);
-
-        gain.gain.setValueAtTime(volume, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.35);
-
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-
-        osc.start(time);
-        osc.stop(time + 0.36);
-      }
-
-      makeTick(now, 0.035);
-      makeTick(now + 0.18, 0.012);
-    }, 1000);
-
-  } catch (e) {
-    console.log("Audio unavailable");
-  }
-}
-
-// COUNTDOWN TO OCT 12, 2027 MIDNIGHT PAKISTAN TIME
+// LIVE COUNTDOWN
 const target = new Date("2027-10-12T00:00:00+05:00");
 
 function updateCountdown() {
   const now = new Date();
 
   if (now >= target) {
-    ["months", "days", "hours", "minutes", "seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
+    document.getElementById("months").textContent = "00";
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
     return;
   }
 
+  // Calendar-based whole months without month-end overflow
   let months =
     (target.getFullYear() - now.getFullYear()) * 12 +
     (target.getMonth() - now.getMonth());
 
-  let anchor = new Date(now);
-  anchor.setDate(1);
-  anchor.setMonth(anchor.getMonth() + months);
+  function addMonthsClamped(date, amount) {
+    const result = new Date(date);
+    const day = result.getDate();
 
-  // Adjust for month boundaries
-  anchor.setDate(Math.min(now.getDate(),
-    new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate()));
+    result.setDate(1);
+    result.setMonth(result.getMonth() + amount);
 
-  while (anchor > target) {
-    months--;
-    anchor = new Date(now);
-    anchor.setDate(1);
-    anchor.setMonth(anchor.getMonth() + months);
-    anchor.setDate(Math.min(now.getDate(),
-      new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate()));
+    const lastDay = new Date(
+      result.getFullYear(),
+      result.getMonth() + 1,
+      0
+    ).getDate();
+
+    result.setDate(Math.min(day, lastDay));
+    return result;
   }
 
-  let remaining = target.getTime() - anchor.getTime();
+  let anchor = addMonthsClamped(now, months);
 
-  const dayMs = 1000 * 60 * 60 * 24;
-  const hourMs = 1000 * 60 * 60;
-  const minuteMs = 1000 * 60;
+  if (anchor > target) {
+    months--;
+    anchor = addMonthsClamped(now, months);
+  }
 
-  const days = Math.floor(remaining / dayMs);
-  remaining %= dayMs;
+  let remaining = target - anchor;
 
-  const hours = Math.floor(remaining / hourMs);
-  remaining %= hourMs;
+  const days = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
 
-  const minutes = Math.floor(remaining / minuteMs);
-  remaining %= minuteMs;
+  const hours = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  remaining %= 60000;
 
   const seconds = Math.floor(remaining / 1000);
 
-  document.getElementById("months").textContent = months;
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  document.getElementById("months").textContent =
+    String(months).padStart(2, "0");
 
-  const total = target.getTime() - now.getTime();
-  const fullYear = 365.25 * dayMs;
-  const elapsedPercent = Math.max(0, Math.min(100,
-    100 - (total / fullYear * 100)));
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
 
-  document.getElementById("progressBar").style.width =
-    elapsedPercent + "%";
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// MATRIX RAIN
+// MATRIX BACKGROUND
 const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
 
 let width, height, columns, drops;
-const fontSize = 14;
 
 function resizeMatrix() {
   width = canvas.width = window.innerWidth;
   height = canvas.height = window.innerHeight;
 
-  columns = Math.floor(width / fontSize);
+  columns = Math.floor(width / 18);
   drops = Array(columns).fill(1);
 }
 
@@ -822,20 +685,18 @@ resizeMatrix();
 window.addEventListener("resize", resizeMatrix);
 
 function drawMatrix() {
-  ctx.fillStyle = "rgba(2, 6, 7, 0.08)";
+  ctx.fillStyle = "rgba(2, 6, 9, 0.12)";
   ctx.fillRect(0, 0, width, height);
 
   ctx.fillStyle = "#00ff9c";
-  ctx.font = fontSize + "px monospace";
-
-  const chars = "01ALIYANHACKER<>/{}[]";
+  ctx.font = "14px monospace";
 
   for (let i = 0; i < drops.length; i++) {
-    const char = chars[Math.floor(Math.random() * chars.length)];
+    const text = Math.random() > 0.5 ? "1" : "0";
 
-    ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+    ctx.fillText(text, i * 18, drops[i] * 18);
 
-    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+    if (drops[i] * 18 > height && Math.random() > 0.975) {
       drops[i] = 0;
     }
 
@@ -844,6 +705,11 @@ function drawMatrix() {
 }
 
 setInterval(drawMatrix, 45);
+
+// ENTER KEY
+document.getElementById("visitorName").addEventListener("keydown", e => {
+  if (e.key === "Enter") enterSystem();
+});
 </script>
 
 </body>

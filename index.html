@@ -4,367 +4,388 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALIYAN // CYBER PROTOCOL</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>ALIYAN // BIRTHDAY SYSTEM</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap');
 
-:root{
---g:#00ffb3;
---blue:#00c8ff;
---pink:#ff3cac;
---bg:#03060b;
---glow:0 0 20px #00ffb355,0 0 60px #00ffb322;
+:root {
+  --green: #00ff9c;
+  --blue: #00c8ff;
+  --bg: #030607;
 }
 
-body{
-background:var(--bg);
-color:var(--g);
-font-family:'Share Tech Mono',monospace;
-height:100vh;
-overflow:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-canvas{
-position:fixed;
-inset:0;
-z-index:0;
-opacity:.25;
+body {
+  background: var(--bg);
+  color: white;
+  font-family: Poppins, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-body:before{
-content:"";
-position:fixed;
-inset:0;
-background:
-radial-gradient(circle at 20% 20%,#003b3155,transparent 40%),
-radial-gradient(circle at 80% 80%,#001b4455,transparent 40%);
-pointer-events:none;
-z-index:1;
+canvas#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  opacity: .17;
 }
 
-.scanlines{
-position:fixed;
-inset:0;
-z-index:2;
-pointer-events:none;
-background:repeating-linear-gradient(
-transparent 0px,
-transparent 3px,
-#00000013 4px
-);
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, #003d2b66, transparent 40%),
+    radial-gradient(circle at 80% 80%, #001f4666, transparent 45%),
+    linear-gradient(#020607ee, #020607dd);
 }
 
-header,footer{
-position:fixed;
-left:25px;
-right:25px;
-display:flex;
-justify-content:space-between;
-z-index:10;
-font-size:11px;
-letter-spacing:3px;
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .12;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    #00ff9c22 4px
+  );
 }
 
-header{top:20px}
-footer{bottom:18px}
-
-.logo{
-font-family:Orbitron;
-font-weight:900;
-text-shadow:var(--glow);
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  background: #020607aa;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #00ff9c33;
 }
 
-.online{
-color:var(--g);
-animation:blink 2s infinite;
+.logo {
+  font-family: Orbitron, monospace;
+  font-size: 13px;
+  color: var(--green);
+  letter-spacing: 3px;
 }
 
-@keyframes blink{50%{opacity:.35}}
-
-.hacker{
-position:fixed;
-right:2%;
-bottom:-5%;
-width:330px;
-height:480px;
-opacity:.19;
-z-index:1;
-filter:drop-shadow(0 0 35px var(--g));
-animation:float 5s ease-in-out infinite;
-pointer-events:none;
+.status {
+  font-size: 11px;
+  color: #8effc9;
 }
 
-@keyframes float{
-50%{transform:translateY(-15px)}
+button {
+  font-family: Orbitron, monospace;
+  cursor: pointer;
+  transition: .25s;
 }
 
-.hood{
-position:absolute;
-width:300px;
-height:370px;
-left:15px;
-top:0;
-background:linear-gradient(140deg,#071d19,#020604);
-border:2px solid var(--g);
-clip-path:polygon(15% 0,85% 0,100% 40%,80% 100%,20% 100%,0 40%);
+#fullscreenBtn {
+  position: fixed;
+  top: 75px;
+  right: 18px;
+  z-index: 999;
+  padding: 11px 16px;
+  color: var(--green);
+  background: #03100bcc;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  box-shadow: 0 0 15px #00ff9c33;
+  font-size: 11px;
 }
 
-.face{
-position:absolute;
-width:175px;
-height:215px;
-left:78px;
-top:100px;
-background:#010403;
-border:1px solid var(--g);
-clip-path:polygon(15% 0,85% 0,100% 65%,70% 100%,30% 100%,0 65%);
+#fullscreenBtn:hover {
+  background: var(--green);
+  color: black;
+  box-shadow: 0 0 25px var(--green);
 }
 
-.eye{
-position:absolute;
-top:75px;
-width:50px;
-height:8px;
-background:var(--g);
-box-shadow:0 0 30px var(--g);
-animation:eye 2s infinite alternate;
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px 50px;
 }
 
-.eye.left{left:23px;transform:rotate(10deg)}
-.eye.right{right:23px;transform:rotate(-10deg)}
-
-@keyframes eye{
-from{opacity:.3}
-to{opacity:1}
+.page {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  animation: appear .8s ease;
 }
 
-.mask{
-position:absolute;
-top:135px;
-left:80px;
-width:170px;
-height:90px;
-background:#03120d;
-border-top:2px solid var(--g);
-clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);
+.page.active {
+  display: block;
 }
 
-.shoulders{
-position:absolute;
-bottom:0;
-left:-40px;
-width:400px;
-height:190px;
-background:#020907;
-border:2px solid var(--g);
-border-radius:50% 50% 0 0;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.wrapper{
-position:relative;
-z-index:5;
-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+.tag {
+  color: var(--green);
+  font-family: Orbitron, monospace;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
 }
 
-.page{
-display:none;
-width:min(900px,96%);
-padding:clamp(24px,5vw,50px);
-background:linear-gradient(145deg,#06100eeF,#020609ee);
-border:1px solid #00ffb355;
-box-shadow:var(--glow),inset 0 0 40px #00ffb308;
-backdrop-filter:blur(15px);
-animation:show .6s ease;
-position:relative;
-overflow:hidden;
+h1 {
+  font-family: Orbitron, monospace;
+  font-size: clamp(30px, 7vw, 68px);
+  color: var(--green);
+  text-shadow: 0 0 20px #00ff9c66;
+  margin-bottom: 20px;
 }
 
-.page.active{display:block}
-
-.page:after{
-content:"";
-position:absolute;
-top:0;
-left:-100%;
-width:50%;
-height:1px;
-background:linear-gradient(90deg,transparent,var(--g),transparent);
-animation:scan 4s infinite;
+h2 {
+  font-family: Orbitron, monospace;
+  font-size: clamp(20px, 4vw, 35px);
+  color: var(--blue);
+  margin-bottom: 25px;
 }
 
-@keyframes scan{
-to{left:150%}
+p {
+  color: #b9c9c6;
+  line-height: 1.8;
+  margin: 12px 0;
 }
 
-@keyframes show{
-from{opacity:0;transform:translateY(30px) scale(.98)}
-to{opacity:1;transform:translateY(0) scale(1)}
+.panel {
+  background: #071411cc;
+  border: 1px solid #00ff9c44;
+  border-radius: 18px;
+  padding: 35px 25px;
+  margin: 20px auto;
+  max-width: 650px;
+  box-shadow: 0 0 40px #00ff9c0d;
+  backdrop-filter: blur(12px);
 }
 
-.label{
-font-size:11px;
-letter-spacing:4px;
-color:var(--blue);
-margin-bottom:25px;
+input {
+  width: 100%;
+  max-width: 400px;
+  padding: 15px;
+  margin: 20px 0;
+  background: #020807;
+  border: 1px solid #00ff9c66;
+  color: var(--green);
+  border-radius: 8px;
+  outline: none;
+  font-family: Orbitron, monospace;
+  text-align: center;
 }
 
-h1{
-font-family:Orbitron;
-font-size:clamp(27px,5vw,58px);
-line-height:1.2;
-margin-bottom:25px;
-text-shadow:var(--glow);
+input:focus {
+  box-shadow: 0 0 20px #00ff9c44;
 }
 
-h2{
-font-family:Orbitron;
-font-size:clamp(20px,4vw,35px);
-margin-bottom:25px;
+.mainbtn {
+  padding: 14px 25px;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 10px;
 }
 
-.white{color:#fff}
-.pink{color:var(--pink);text-shadow:0 0 25px #ff3cac66}
-
-p{
-color:#a4d8c5;
-line-height:1.9;
-font-size:15px;
+.mainbtn:hover {
+  background: var(--green);
+  color: #020607;
+  box-shadow: 0 0 25px #00ff9c88;
 }
 
-.terminal{
-padding:20px;
-border-left:2px solid var(--g);
-background:#00ffb308;
-margin:25px 0;
-line-height:2;
-color:#8bdab9;
-font-size:14px;
+.bluebtn {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
-.buttons{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-top:30px;
+.bluebtn:hover {
+  background: var(--blue);
+  color: black;
 }
 
-button{
-padding:14px 22px;
-background:#00ffb308;
-border:1px solid var(--g);
-color:var(--g);
-font-family:Orbitron;
-font-size:11px;
-letter-spacing:2px;
-cursor:pointer;
-transition:.3s;
+.hacker {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 25px;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle, #112e2a, #030607 70%);
+  border: 1px solid #00ff9c55;
+  box-shadow: 0 0 35px #00ff9c22;
+  animation: float 4s ease-in-out infinite;
 }
 
-button:hover{
-background:var(--g);
-color:#020605;
-box-shadow:var(--glow);
-transform:translateY(-3px);
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
-input{
-width:100%;
-padding:17px;
-background:#020b08;
-border:1px solid var(--g);
-color:var(--g);
-font-family:Orbitron;
-font-size:18px;
-margin-top:20px;
-outline:none;
+.mask {
+  position: absolute;
+  width: 100px;
+  height: 115px;
+  left: 35px;
+  top: 25px;
+  background: linear-gradient(145deg, #273c40, #060a0b);
+  border-radius: 45% 45% 35% 35%;
+  border: 1px solid #00ff9c55;
 }
 
-input:focus{box-shadow:var(--glow)}
-
-#welcome{
-position:fixed;
-inset:0;
-z-index:30;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-background:#02050bf5;
+.mask::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 40px;
+  width: 70px;
+  height: 12px;
+  background: #020607;
+  box-shadow: 0 0 12px #00ff9c33;
 }
 
-.welcomeBox{
-width:min(600px,95%);
-padding:clamp(25px,5vw,50px);
-text-align:center;
-background:linear-gradient(140deg,#06140f,#03070b);
-border:1px solid var(--g);
-box-shadow:var(--glow);
-animation:show .8s ease;
+.eye {
+  position: absolute;
+  top: 43px;
+  width: 20px;
+  height: 5px;
+  background: var(--green);
+  box-shadow: 0 0 15px var(--green);
 }
 
-.welcomeBox h1{
-font-size:clamp(30px,6vw,48px);
+.eye.left { left: 18px; }
+.eye.right { right: 18px; }
+
+.hood {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px solid #00ff9c22;
 }
 
-#welcomeMsg{
-min-height:65px;
-margin-top:25px;
-color:#fff;
-line-height:2;
+.terminal {
+  color: var(--green);
+  text-align: left;
+  font-family: monospace;
+  line-height: 2;
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
-.countdown{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:10px;
-margin:35px 0;
+.glitch {
+  animation: glitch 3s infinite;
 }
 
-.timebox{
-padding:20px 5px;
-text-align:center;
-border:1px solid #00ffb344;
-background:linear-gradient(145deg,#00ffb30c,#00182044);
-box-shadow:inset 0 0 20px #00ffb308;
+@keyframes glitch {
+  0%, 90%, 100% { text-shadow: 0 0 20px #00ff9c66; }
+  92% { text-shadow: 3px 0 #ff0055, -3px 0 #00c8ff; }
+  94% { text-shadow: -3px 0 #ff0055, 3px 0 #00c8ff; }
 }
 
-.timebox strong{
-font-family:Orbitron;
-font-size:clamp(19px,4vw,38px);
-display:block;
-color:#fff;
-text-shadow:0 0 20px var(--g);
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 30px 0;
 }
 
-.timebox span{
-display:block;
-font-size:9px;
-letter-spacing:2px;
-color:var(--blue);
-margin-top:12px;
+.timebox {
+  background: #04110d;
+  border: 1px solid #00ff9c44;
+  border-radius: 12px;
+  padding: 20px 8px;
 }
 
-#soundStatus{
-font-size:11px;
-color:var(--blue);
-margin-top:15px;
+.timebox strong {
+  display: block;
+  font-family: Orbitron, monospace;
+  font-size: clamp(18px, 4vw, 30px);
+  color: var(--green);
 }
 
-@media(max-width:600px){
-header,footer{left:12px;right:12px}
-.hacker{right:-150px;opacity:.08}
-.page{padding:25px}
-.countdown{gap:4px}
-.timebox{padding:13px 2px}
-.timebox span{font-size:7px;letter-spacing:1px}
-.buttons button{padding:11px}
+.timebox span {
+  font-size: 10px;
+  color: #9bada6;
+  letter-spacing: 1px;
+}
+
+.progress {
+  width: 100%;
+  height: 5px;
+  background: #10201a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 25px 0;
+}
+
+.progress div {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  box-shadow: 0 0 15px var(--green);
+  transition: width 1s;
+}
+
+.navigation {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 20;
+}
+
+#pageNumber {
+  color: #8ba79a;
+  font-family: Orbitron, monospace;
+  font-size: 11px;
+  margin: 5px;
+}
+
+.footer {
+  color: #50655b;
+  font-size: 10px;
+  margin-top: 25px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  .topbar { padding: 14px; }
+  .logo { font-size: 10px; letter-spacing: 1px; }
+  .status { font-size: 9px; }
+  .panel { padding: 25px 15px; }
+  .countdown { gap: 5px; }
+  .timebox { padding: 15px 4px; }
+  .timebox span { font-size: 8px; }
+  .navigation { bottom: 10px; }
+  .mainbtn { padding: 12px 18px; }
 }
 </style>
 </head>
@@ -374,402 +395,456 @@ header,footer{left:12px;right:12px}
 <canvas id="matrix"></canvas>
 <div class="scanlines"></div>
 
-<div class="hacker">
-<div class="hood"></div>
-<div class="face">
-<div class="eye left"></div>
-<div class="eye right"></div>
-</div>
-<div class="mask"></div>
-<div class="shoulders"></div>
-</div>
-
-<header>
-<div class="logo">ALIYAN // 2011</div>
-<div class="online">● SYSTEM ONLINE</div>
+<header class="topbar">
+  <div class="logo">ALIYAN // CYBER SYSTEM</div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
-<div id="welcome">
-<div class="welcomeBox">
-<div class="label">CYBER SECURITY // IDENTITY SCAN</div>
+<button id="fullscreenBtn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button>
 
-<h1>ENTER THE<br><span class="white">DARK WEB.</span></h1>
+<div class="container">
 
-<p>Identify yourself to unlock the secret system.</p>
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="tag">SECURE ACCESS TERMINAL</div>
 
-<input id="username" placeholder="ENTER YOUR NAME..." maxlength="30">
+  <div class="hacker">
+    <div class="hood"></div>
+    <div class="mask">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+    </div>
+  </div>
 
-<div id="welcomeMsg"></div>
+  <h1 class="glitch">WELCOME</h1>
+  <p>A special birthday system has been created.</p>
+  <p>Enter your name to unlock your personal message.</p>
 
-<div class="buttons" style="justify-content:center">
-<button onclick="checkName()">ACCESS SYSTEM →</button>
-</div>
+  <div class="panel">
+    <div class="terminal">
+      &gt; SYSTEM INITIALIZED<br>
+      &gt; IDENTITY VERIFICATION REQUIRED<br>
+      &gt; WAITING FOR USER INPUT...
+    </div>
 
-<p style="font-size:10px;margin-top:30px;letter-spacing:3px">
-SECURE CONNECTION // ALIYAN PROTOCOL
-</p>
-</div>
-</div>
+    <input id="username" type="text" placeholder="ENTER YOUR NAME">
 
-<div class="wrapper">
+    <br>
+    <button class="mainbtn" onclick="unlock()">ACCESS SYSTEM →</button>
+    <p id="error" style="color:#ff5577"></p>
+  </div>
 
-<section class="page active">
-<div class="label">01 // INITIALIZATION</div>
-<h1>WELCOME TO<br><span class="white">THE UNKNOWN.</span></h1>
-
-<p>Connection established.<br>Midnight protocol is now initializing.</p>
-
-<div class="terminal">
-> Loading cyber environment...<br>
-> Establishing secure connection...<br>
-> Identity verified...<br>
-> Welcome to the system.
-</div>
-
-<p>A new chapter begins here.</p>
-
-<div class="buttons">
-<button onclick="next()">INITIALIZE →</button>
-<button onclick="toggleFull()">⛶ FULLSCREEN</button>
-</div>
+  <div class="footer">AUTHORIZED BIRTHDAY ACCESS ONLY</div>
 </section>
 
-<section class="page">
-<div class="label">02 // IDENTITY DATABASE</div>
-<h2>SUBJECT DETECTED</h2>
-<h1>ALIYAN<br><span class="white">2011</span></h1>
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="tag">IDENTITY VERIFIED</div>
 
-<div class="terminal">
-USER: ALIYAN<br>
-BIRTH YEAR: 2011<br>
-CLASS: ETHICAL HACKER<br>
-STATUS: FUTURE LEGEND<br>
-ACCESS: AUTHORIZED
-</div>
+  <div class="hacker">
+    <div class="hood"></div>
+    <div class="mask">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+    </div>
+  </div>
 
-<p>
-A curious mind.<br>
-A creative soul.<br>
-A future explorer of the digital world.
-</p>
+  <h1 id="welcomeTitle">ACCESS GRANTED</h1>
 
-<div class="buttons">
-<button onclick="prev()">← BACK</button>
-<button onclick="next()">NEXT →</button>
-</div>
+  <div class="panel">
+    <h2 id="personalTitle">WELCOME</h2>
+    <p id="personalMessage">
+      You have entered the birthday system.
+    </p>
+    <p>Hope this little surprise makes you smile. ✨</p>
+  </div>
+
+  <button class="mainbtn" onclick="nextPage()">CONTINUE →</button>
 </section>
 
-<section class="page">
-<div class="label">03 // MISSION ARCHIVE</div>
-<h2>THE ETHICAL HACKER</h2>
-<h1>THINK DIFFERENT.<br><span class="white">CODE SMART.</span></h1>
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="tag">THE PERSON BEHIND THE SYSTEM</div>
 
-<div class="terminal">
-MISSION 01 // Learn technology<br>
-MISSION 02 // Protect digital systems<br>
-MISSION 03 // Build incredible things<br>
-MISSION 04 // Use knowledge responsibly
-</div>
+  <h1 class="glitch">ALIYAN</h1>
+  <h2>FUTURE ETHICAL HACKER</h2>
 
-<p>
-The real power is understanding technology,<br>
-protecting people and creating something amazing.
-</p>
+  <div class="panel">
+    <p>
+      Some people create memories.<br>
+      Some people create stories.<br>
+      And some people are busy building their own future.
+    </p>
 
-<div class="buttons">
-<button onclick="prev()">← BACK</button>
-<button onclick="next()">NEXT →</button>
-</div>
+    <p>
+      This is a little cyber-themed birthday project
+      made with code, creativity and a lot of effort.
+    </p>
+
+    <div class="terminal">
+      &gt; CREATIVITY: ACTIVE<br>
+      &gt; DREAMS: LOADING...<br>
+      &gt; FUTURE: UNLOCKED
+    </div>
+  </div>
+
+  <button class="mainbtn" onclick="nextPage()">NEXT PAGE →</button>
 </section>
 
-<section class="page">
-<div class="label">04 // TIME LOCK</div>
-<h2>BIRTHDAY COUNTDOWN</h2>
-<h1>12 OCTOBER<br><span class="white">2027</span></h1>
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+  <div class="tag">COUNTDOWN INITIALIZED</div>
 
-<p>Target: Midnight // Pakistan Standard Time</p>
+  <h1>THE NEXT LEVEL</h1>
+  <h2>ALIYAN'S BIRTHDAY</h2>
 
-<div class="countdown">
-<div class="timebox"><strong id="months">00</strong><span>MONTHS</span></div>
-<div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
-<div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
-<div class="timebox"><strong id="mins">00</strong><span>MINUTES</span></div>
-<div class="timebox"><strong id="secs">00</strong><span>SECONDS</span></div>
-</div>
+  <div class="panel">
+    <p>Target date: 12 OCTOBER 2027</p>
+    <p>Countdown to the next birthday celebration.</p>
 
-<p id="unlock">Waiting for the birthday signal...</p>
-<div id="soundStatus">CINEMATIC CLOCK // SOUND OFF</div>
+    <div class="countdown">
+      <div class="timebox">
+        <strong id="months">00</strong>
+        <span>MONTHS</span>
+      </div>
+      <div class="timebox">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+      <div class="timebox">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+      <div class="timebox">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+      <div class="timebox">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+    </div>
 
-<div class="buttons">
-<button onclick="prev()">← BACK</button>
-<button onclick="next()">NEXT →</button>
-<button onclick="startSound()">♫ ENABLE ECHO</button>
-</div>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <div class="terminal">
+      &gt; COUNTDOWN STATUS: RUNNING<br>
+      &gt; TIME IS MOVING FORWARD...
+    </div>
+  </div>
+
+  <button class="mainbtn" onclick="nextPage()">FINAL PAGE →</button>
 </section>
 
-<section class="page">
-<div class="label">05 // FINAL ACCESS</div>
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+  <div class="tag">MISSION COMPLETE</div>
 
-<h1 id="finalTitle">THE FUTURE<br><span class="white">IS YOURS.</span></h1>
+  <div class="hacker">
+    <div class="hood"></div>
+    <div class="mask">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+    </div>
+  </div>
 
-<p id="finalMessage">
-A new chapter awaits.<br>
-Keep learning. Keep creating.<br>
-Welcome to your next level, Aliyan.
-</p>
+  <h1 class="glitch">LEVEL UP!</h1>
+  <h2>HAPPY BIRTHDAY ALIYAN</h2>
 
-<div class="terminal">
-> USER: ALIYAN<br>
-> BIRTH YEAR: 2011<br>
-> MODE: ETHICAL HACKER<br>
-> STATUS: FUTURE LEGEND
-</div>
+  <div class="panel">
+    <p>
+      Another year, another level unlocked.
+    </p>
 
-<h2 class="pink">SYSTEM UNLOCKED.</h2>
+    <p>
+      May your future be full of happiness,
+      success, amazing memories and big dreams.
+    </p>
 
-<div class="buttons">
-<button onclick="prev()">← BACK</button>
-<button onclick="restart()">RESTART ↻</button>
-<button onclick="toggleFull()">⛶ FULLSCREEN</button>
-</div>
+    <p>
+      Keep learning, keep creating,
+      and keep being yourself. 💚
+    </p>
+
+    <div class="terminal">
+      &gt; MISSION: COMPLETE<br>
+      &gt; USER: ALIYAN<br>
+      &gt; STATUS: LEGEND IN PROGRESS<br>
+      &gt; SYSTEM SHUTDOWN: CANCELLED
+    </div>
+  </div>
+
+  <button class="mainbtn" onclick="goToPage(1)">RESTART SYSTEM ↻</button>
+
+  <div class="footer">MADE WITH CODE & CREATIVITY</div>
 </section>
 
 </div>
 
-<footer>
-<div id="pageNum">PAGE 01 / 05</div>
-<div>CYBER PROTOCOL // LIVE</div>
-</footer>
+<div class="navigation">
+  <button class="mainbtn bluebtn" onclick="prevPage()">← BACK</button>
+  <span id="pageNumber">PAGE 1 / 5</span>
+  <button class="mainbtn" onclick="nextPage()">NEXT →</button>
+</div>
 
 <script>
-
-// MATRIX RAIN
-const canvas=document.getElementById("matrix");
-const ctx=canvas.getContext("2d");
-let W,H,drops;
-
-function resize(){
-W=canvas.width=innerWidth;
-H=canvas.height=innerHeight;
-drops=Array(Math.floor(W/18)).fill(1);
+// FULLSCREEN
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {
+      alert("Fullscreen is not supported by this browser.");
+    });
+  } else {
+    document.exitFullscreen();
+  }
 }
 
-function matrix(){
-ctx.fillStyle="rgba(3,6,11,.09)";
-ctx.fillRect(0,0,W,H);
-ctx.fillStyle="#00ffb3";
-ctx.font="14px monospace";
-
-drops.forEach((y,i)=>{
-ctx.fillText(Math.random()>.5?"1":"0",i*18,y*18);
-if(y*18>H&&Math.random()>.97)drops[i]=0;
-drops[i]++;
+document.addEventListener("fullscreenchange", () => {
+  const btn = document.getElementById("fullscreenBtn");
+  btn.textContent = document.fullscreenElement
+    ? "✕ EXIT FULL SCREEN"
+    : "⛶ FULL SCREEN";
 });
+
+// PAGE NAVIGATION
+let currentPage = 1;
+
+function goToPage(n) {
+  currentPage = n;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + n).classList.add("active");
+  document.getElementById("pageNumber").textContent =
+    "PAGE " + n + " / 5";
+
+  window.scrollTo(0, 0);
 }
 
-resize();
-window.addEventListener("resize",resize);
-setInterval(matrix,45);
+function nextPage() {
+  if (currentPage < 5) goToPage(currentPage + 1);
+}
+
+function prevPage() {
+  if (currentPage > 1) goToPage(currentPage - 1);
+}
 
 // PERSONALIZED WELCOME
-function checkName(){
-let name=document.getElementById("username").value.trim().toUpperCase();
-let msg=document.getElementById("welcomeMsg");
+function unlock() {
+  const input = document.getElementById("username");
+  const name = input.value.trim();
+  const error = document.getElementById("error");
 
-if(!name){
-msg.innerHTML="<span style='color:#ff3cac'>PLEASE ENTER YOUR NAME.</span>";
-return;
+  if (!name) {
+    error.textContent = "PLEASE ENTER YOUR NAME FIRST.";
+    input.focus();
+    return;
+  }
+
+  const user = name.toUpperCase();
+
+  let title = "WELCOME " + name;
+  let message = "Access granted. Welcome to Aliyan's birthday system!";
+
+  if (user === "AYESHA") {
+    title = "MY FAVOURITE MAM 💚";
+    message =
+      "Welcome Ayesha Mam! This little surprise is for you. " +
+      "Hope it brings a smile to your face. You deserve lots of happiness!";
+  }
+
+  else if (user === "QASEEM") {
+    title = "SCIENCE KE SASTE SCIENTIST 😂";
+    message =
+      "Welcome Qaseem! System detected a highly suspicious scientist. " +
+      "Please don't experiment with this website!";
+  }
+
+  else if (user === "NOUMAN" || user === "NOMAN") {
+    title = "WELCOME UPCOMING HACKER 😎";
+    message =
+      "Access granted, Nouman! Future hacker detected. " +
+      "Keep learning and use your skills for good!";
+  }
+
+  else if (user === "ALIYAN") {
+    title = "WELCOME FUTURE ETHICAL HACKER 💻";
+    message =
+      "Welcome Aliyan! Birthday boy and system owner detected. " +
+      "Your next level is waiting for you!";
+  }
+
+  document.getElementById("welcomeTitle").textContent = "ACCESS GRANTED";
+  document.getElementById("personalTitle").textContent = title;
+  document.getElementById("personalMessage").textContent = message;
+
+  error.textContent = "";
+
+  startSound();
+  goToPage(2);
 }
 
-if(name==="AYESHA"){
-msg.innerHTML="<span style='color:#ff8acb'>My Favourite Mam 💖<br>Welcome Mam Ayesha!<br>Aapka welcome bohat pyaara hai.</span>";
-}
-else if(name==="QASEEM"){
-msg.innerHTML="<span style='color:#ffd166'>Welcome Science ke Saste Scientist 😂<br>System ne tumhein pehchan liya!</span>";
-}
-else if(name==="NOUMAN"||name==="NOMAN"){
-msg.innerHTML="<span style='color:#00ffb3'>Welcome Upcoming Hacker 💻<br>Future Cyber Legend Detected.</span>";
-}
-else if(name==="ALIYAN"){
-msg.innerHTML="<span style='color:#00ffb3'>Welcome Future Ethical Hacker ⚡<br>System Owner Identified.</span>";
-}
-else{
-msg.innerHTML="<span style='color:#fff'>ACCESS GRANTED // WELCOME "+escapeHTML(name)+"</span>";
-}
+// SOFT TICK WITH ECHO
+let audioContext;
+let soundStarted = false;
 
-setTimeout(()=>{
-document.getElementById("welcome").style.display="none";
-startSound();
-},2200);
-}
+function startSound() {
+  if (soundStarted) return;
+  soundStarted = true;
 
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
 
-document.getElementById("username").addEventListener("keydown",e=>{
-if(e.key==="Enter")checkName();
-});
+    setInterval(() => {
+      if (!audioContext || audioContext.state !== "running") return;
 
-// NAVIGATION
-let current=0;
-const pages=document.querySelectorAll(".page");
+      const now = audioContext.currentTime;
 
-function showPage(){
-pages.forEach((p,i)=>p.classList.toggle("active",i===current));
-document.getElementById("pageNum").textContent=
-"PAGE "+String(current+1).padStart(2,"0")+" / 05";
-}
+      function makeTick(time, volume) {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
 
-function next(){
-current=Math.min(current+1,4);
-showPage();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(500, time);
+        osc.frequency.exponentialRampToValueAtTime(180, time + 0.12);
+
+        gain.gain.setValueAtTime(volume, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+
+        osc.start(time);
+        osc.stop(time + 0.36);
+      }
+
+      makeTick(now, 0.035);
+      makeTick(now + 0.18, 0.012);
+    }, 1000);
+
+  } catch (e) {
+    console.log("Audio unavailable");
+  }
 }
 
-function prev(){
-current=Math.max(current-1,0);
-showPage();
+// COUNTDOWN TO OCT 12, 2027 MIDNIGHT PAKISTAN TIME
+const target = new Date("2027-10-12T00:00:00+05:00");
+
+function updateCountdown() {
+  const now = new Date();
+
+  if (now >= target) {
+    ["months", "days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
+    return;
+  }
+
+  let months =
+    (target.getFullYear() - now.getFullYear()) * 12 +
+    (target.getMonth() - now.getMonth());
+
+  let anchor = new Date(now);
+  anchor.setDate(1);
+  anchor.setMonth(anchor.getMonth() + months);
+
+  // Adjust for month boundaries
+  anchor.setDate(Math.min(now.getDate(),
+    new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate()));
+
+  while (anchor > target) {
+    months--;
+    anchor = new Date(now);
+    anchor.setDate(1);
+    anchor.setMonth(anchor.getMonth() + months);
+    anchor.setDate(Math.min(now.getDate(),
+      new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate()));
+  }
+
+  let remaining = target.getTime() - anchor.getTime();
+
+  const dayMs = 1000 * 60 * 60 * 24;
+  const hourMs = 1000 * 60 * 60;
+  const minuteMs = 1000 * 60;
+
+  const days = Math.floor(remaining / dayMs);
+  remaining %= dayMs;
+
+  const hours = Math.floor(remaining / hourMs);
+  remaining %= hourMs;
+
+  const minutes = Math.floor(remaining / minuteMs);
+  remaining %= minuteMs;
+
+  const seconds = Math.floor(remaining / 1000);
+
+  document.getElementById("months").textContent = months;
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+
+  const total = target.getTime() - now.getTime();
+  const fullYear = 365.25 * dayMs;
+  const elapsedPercent = Math.max(0, Math.min(100,
+    100 - (total / fullYear * 100)));
+
+  document.getElementById("progressBar").style.width =
+    elapsedPercent + "%";
 }
 
-function restart(){
-current=0;
-showPage();
-document.getElementById("welcome").style.display="flex";
-document.getElementById("username").value="";
-document.getElementById("welcomeMsg").innerHTML="";
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// MATRIX RAIN
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let width, height, columns, drops;
+const fontSize = 14;
+
+function resizeMatrix() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+
+  columns = Math.floor(width / fontSize);
+  drops = Array(columns).fill(1);
 }
 
-// FULLSCREEN
-function toggleFull(){
-if(!document.fullscreenElement){
-document.documentElement.requestFullscreen?.();
-}else{
-document.exitFullscreen?.();
-}
-}
+resizeMatrix();
+window.addEventListener("resize", resizeMatrix);
 
-// CALENDAR-AWARE MONTHS / DAYS COUNTDOWN
-function updateTimer(){
-const target=new Date("2027-10-12T00:00:00+05:00");
-const now=new Date();
-let distance=target-now;
+function drawMatrix() {
+  ctx.fillStyle = "rgba(2, 6, 7, 0.08)";
+  ctx.fillRect(0, 0, width, height);
 
-if(distance<=0){
-["months","days","hours","mins","secs"].forEach(id=>{
-document.getElementById(id).textContent="00";
-});
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = fontSize + "px monospace";
 
-document.getElementById("unlock").textContent="BIRTHDAY UNLOCKED!";
-document.getElementById("finalTitle").innerHTML=
-"HAPPY<br><span class='white'>BIRTHDAY ALIYAN!</span>";
-document.getElementById("finalMessage").innerHTML=
-"12 October has arrived!<br>Welcome to your next chapter.<br>Keep learning, building and dreaming.";
-return;
+  const chars = "01ALIYANHACKER<>/{}[]";
+
+  for (let i = 0; i < drops.length; i++) {
+    const char = chars[Math.floor(Math.random() * chars.length)];
+
+    ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  }
 }
 
-// Count full calendar months from now
-let cursor=new Date(now);
-let months=0;
-
-while(true){
-let nextMonth=new Date(cursor);
-nextMonth.setMonth(nextMonth.getMonth()+1);
-
-if(nextMonth>target)break;
-if(nextMonth>now&&nextMonth<=target){
-if(nextMonth<=target)months++;
-}
-cursor=nextMonth;
-if(months>24)break;
-}
-
-// Remaining duration after full months
-let monthDate=new Date(now);
-monthDate.setMonth(monthDate.getMonth()+months);
-
-let remaining=target-monthDate;
-let days=Math.floor(remaining/86400000);
-let hours=Math.floor((remaining%86400000)/3600000);
-let mins=Math.floor((remaining%3600000)/60000);
-let secs=Math.floor((remaining%60000)/1000);
-
-document.getElementById("months").textContent=months;
-document.getElementById("days").textContent=days;
-document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-document.getElementById("mins").textContent=String(mins).padStart(2,"0");
-document.getElementById("secs").textContent=String(secs).padStart(2,"0");
-}
-
-updateTimer();
-setInterval(updateTimer,1000);
-
-// CINEMATIC ECHO CLOCK SOUND
-let audioCtx=null;
-let soundEnabled=false;
-
-function startSound(){
-if(soundEnabled)return;
-
-audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-audioCtx.resume();
-soundEnabled=true;
-
-document.getElementById("soundStatus").textContent=
-"CINEMATIC CLOCK // DEEP ECHO ACTIVE";
-
-tick();
-}
-
-function tick(){
-if(!soundEnabled||!audioCtx)return;
-
-const t=audioCtx.currentTime;
-
-// Soft low clock knock
-const osc=audioCtx.createOscillator();
-const gain=audioCtx.createGain();
-
-osc.type="sine";
-osc.frequency.setValueAtTime(190,t);
-osc.frequency.exponentialRampToValueAtTime(105,t+.16);
-
-gain.gain.setValueAtTime(.0001,t);
-gain.gain.exponentialRampToValueAtTime(.22,t+.015);
-gain.gain.exponentialRampToValueAtTime(.0001,t+.35);
-
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-
-// Echo delay
-const delay=audioCtx.createDelay(1);
-delay.delayTime.value=.42;
-
-const echoGain=audioCtx.createGain();
-echoGain.gain.value=.32;
-
-const secondDelay=audioCtx.createDelay(1);
-secondDelay.delayTime.value=.75;
-
-const secondEcho=audioCtx.createGain();
-secondEcho.gain.value=.16;
-
-gain.connect(delay);
-delay.connect(echoGain);
-echoGain.connect(audioCtx.destination);
-
-echoGain.connect(secondDelay);
-secondDelay.connect(secondEcho);
-secondEcho.connect(audioCtx.destination);
-
-osc.start(t);
-osc.stop(t+.4);
-
-setTimeout(tick,1000);
-}
-
+setInterval(drawMatrix, 45);
 </script>
+
 </body>
 </html>

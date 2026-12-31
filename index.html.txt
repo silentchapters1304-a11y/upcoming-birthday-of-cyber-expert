@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALIYAN // MIDNIGHT PROTOCOL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--green:#00ff9c;
+--dark:#020605;
+--glow:0 0 15px #00ff9c80,0 0 40px #00ff9c30;
+}
+
+body{
+background:#020605;
+color:var(--green);
+font-family:'Share Tech Mono',monospace;
+overflow:hidden;
+height:100vh;
+}
+
+canvas{
+position:fixed;
+inset:0;
+z-index:0;
+opacity:.24;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+background:radial-gradient(ellipse at center,transparent 10%,#000 100%);
+pointer-events:none;
+z-index:1;
+}
+
+.hacker{
+position:fixed;
+right:4%;
+bottom:0;
+width:290px;
+height:440px;
+z-index:1;
+opacity:.16;
+pointer-events:none;
+filter:drop-shadow(0 0 25px #00ff9c);
+}
+
+.hood{
+position:absolute;
+width:280px;
+height:360px;
+background:#00140d;
+border:2px solid #00ff9c;
+border-radius:48% 48% 20% 20%;
+top:0;
+clip-path:polygon(10% 0,90% 0,100% 45%,80% 100%,20% 100%,0 45%);
+}
+
+.face{
+position:absolute;
+width:170px;
+height:210px;
+background:#010302;
+border:2px solid #00ff9c;
+top:100px;
+left:55px;
+clip-path:polygon(15% 0,85% 0,100% 60%,75% 100%,25% 100%,0 60%);
+}
+
+.eye{
+position:absolute;
+width:48px;
+height:8px;
+background:#00ff9c;
+box-shadow:0 0 20px #00ff9c;
+top:75px;
+animation:eyeGlow 2s infinite alternate;
+}
+
+.eye.left{left:25px;transform:rotate(8deg)}
+.eye.right{right:25px;transform:rotate(-8deg)}
+
+@keyframes eyeGlow{
+from{opacity:.3}
+to{opacity:1;box-shadow:0 0 35px #00ff9c}
+}
+
+.mask{
+position:absolute;
+top:130px;
+left:60px;
+width:160px;
+height:90px;
+background:#00180e;
+border-top:1px solid #00ff9c;
+clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);
+}
+
+.shoulders{
+position:absolute;
+bottom:0;
+left:-40px;
+width:370px;
+height:190px;
+background:#00100a;
+border:2px solid #00ff9c;
+border-radius:50% 50% 0 0;
+}
+
+header{
+position:fixed;
+top:20px;
+left:30px;
+right:30px;
+display:flex;
+justify-content:space-between;
+z-index:5;
+font-size:12px;
+letter-spacing:3px;
+}
+
+.logo{font-family:Orbitron;font-weight:900}
+.status{animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+.pages{
+position:relative;
+z-index:3;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.page{
+display:none;
+width:min(850px,95%);
+min-height:420px;
+padding:40px;
+background:rgba(0,12,7,.88);
+border:1px solid #00ff9c55;
+box-shadow:0 0 70px #00ff9c0a,inset 0 0 40px #00ff9c08;
+backdrop-filter:blur(10px);
+animation:enter .6s ease;
+}
+
+.page.active{display:block}
+
+@keyframes enter{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.small{
+font-size:12px;
+letter-spacing:4px;
+color:#65b994;
+margin-bottom:25px;
+}
+
+h1{
+font-family:Orbitron;
+font-size:clamp(28px,5vw,55px);
+font-weight:900;
+line-height:1.2;
+text-shadow:var(--glow);
+margin-bottom:25px;
+}
+
+h2{
+font-family:Orbitron;
+font-size:clamp(20px,4vw,35px);
+margin-bottom:25px;
+}
+
+p{
+color:#a6e9c8;
+font-size:15px;
+line-height:2;
+}
+
+.highlight{color:white;text-shadow:0 0 15px white}
+
+.terminal{
+border-left:2px solid var(--green);
+padding:15px 20px;
+margin:25px 0;
+background:#00ff9c08;
+line-height:2;
+}
+
+.btns{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+button{
+font-family:Orbitron;
+font-size:11px;
+letter-spacing:2px;
+padding:14px 22px;
+background:transparent;
+color:var(--green);
+border:1px solid var(--green);
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:var(--green);
+color:black;
+box-shadow:var(--glow);
+transform:translateY(-2px);
+}
+
+input{
+width:100%;
+background:#00140b;
+border:1px solid #00ff9c;
+padding:17px;
+color:#00ff9c;
+font-family:Orbitron;
+font-size:18px;
+outline:none;
+margin-top:20px;
+text-transform:uppercase;
+box-shadow:inset 0 0 20px #00ff9c08;
+}
+
+input:focus{
+box-shadow:var(--glow);
+}
+
+.progress{
+height:2px;
+background:#123;
+margin-top:30px;
+}
+
+.progress div{
+height:100%;
+width:20%;
+background:var(--green);
+box-shadow:var(--glow);
+transition:.3s;
+}
+
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin:35px 0;
+}
+
+.timebox{
+border:1px solid #00ff9c50;
+background:#00ff9c08;
+padding:20px 8px;
+text-align:center;
+}
+
+.timebox strong{
+font-family:Orbitron;
+font-size:clamp(22px,4vw,40px);
+display:block;
+text-shadow:var(--glow);
+}
+
+.timebox span{
+font-size:10px;
+letter-spacing:2px;
+display:block;
+margin-top:12px;
+}
+
+#soundStatus{
+font-size:10px;
+letter-spacing:2px;
+margin-top:15px;
+color:#65b994;
+}
+
+footer{
+position:fixed;
+bottom:18px;
+left:30px;
+right:30px;
+display:flex;
+justify-content:space-between;
+z-index:5;
+font-size:10px;
+letter-spacing:2px;
+}
+
+#welcome{
+position:fixed;
+inset:0;
+z-index:20;
+background:rgba(0,5,3,.96);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.welcomeBox{
+width:min(600px,95%);
+padding:40px;
+border:1px solid #00ff9c;
+background:#020a06;
+box-shadow:var(--glow);
+text-align:center;
+animation:enter .8s ease;
+}
+
+.welcomeBox h1{
+font-size:clamp(26px,5vw,44px);
+}
+
+#welcomeMessage{
+color:#a6e9c8;
+font-size:17px;
+margin:25px 0;
+min-height:55px;
+}
+
+#welcomeError{
+color:#ff5d5d;
+font-size:12px;
+margin-top:12px;
+}
+
+@media(max-width:600px){
+.page{padding:25px;min-height:auto}
+.hacker{right:-120px;opacity:.09}
+header,footer{left:15px;right:15px}
+.countdown{gap:5px}
+.timebox{padding:15px 3px}
+.timebox span{font-size:8px}
+button{padding:12px}
+.welcomeBox{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="hacker">
+<div class="hood"></div>
+<div class="face">
+<div class="eye left"></div>
+<div class="eye right"></div>
+</div>
+<div class="mask"></div>
+<div class="shoulders"></div>
+</div>
+
+<header>
+<div class="logo">ALIYAN<span style="color:white">//</span>2011</div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<!-- PERSONALIZED WELCOME SCREEN -->
+<div id="welcome">
+<div class="welcomeBox">
+<div class="small">SECURE SYSTEM // IDENTIFICATION</div>
+
+<h1>WHO ARE<br><span class="highlight">YOU?</span></h1>
+
+<p>Enter your name to access the system.</p>
+
+<input id="username" type="text" placeholder="ENTER YOUR NAME..." maxlength="30" autocomplete="off">
+
+<div id="welcomeMessage"></div>
+<div id="welcomeError"></div>
+
+<div class="btns" style="justify-content:center">
+<button onclick="checkName()">VERIFY IDENTITY →</button>
+</div>
+
+<div class="small" style="margin-top:30px">AUTHORIZED USERS ONLY // ALIYAN 2011</div>
+</div>
+</div>
+
+<div class="pages">
+
+<section class="page active">
+<div class="small">01 / SYSTEM BOOT</div>
+<h1>WELCOME TO<br><span class="highlight">THE UNKNOWN.</span></h1>
+<p>Initializing midnight protocol...</p>
+<div class="terminal">
+> Establishing secure connection<br>
+> Loading identity database<br>
+> Access granted: ALIYAN
+</div>
+<p>A new chapter is waiting to be unlocked.</p>
+<div class="btns">
+<button onclick="next()">INITIALIZE SYSTEM →</button>
+<button onclick="toggleFull()">⛶ FULLSCREEN</button>
+</div>
+</section>
+
+<section class="page">
+<div class="small">02 / IDENTITY SCAN</div>
+<h2>SUBJECT IDENTIFIED</h2>
+<h1>ALIYAN</h1>
+<div class="terminal">
+NAME: ALIYAN<br>
+BORN: 2011<br>
+CLASS: ETHICAL HACKER<br>
+STATUS: FUTURE LEGEND<br>
+ACCESS: AUTHORIZED
+</div>
+<p>Not just another user.<br>
+A curious mind exploring the digital universe.<br>
+Learning. Creating. Protecting.</p>
+<div class="btns">
+<button onclick="prev()">← BACK</button>
+<button onclick="next()">NEXT →</button>
+</div>
+</section>
+
+<section class="page">
+<div class="small">03 / MISSION ARCHIVE</div>
+<h2>THE ETHICAL HACKER</h2>
+<h1>THINK DIFFERENT.<br>CODE SMART.</h1>
+<div class="terminal">
+[ MISSION 01 ] Learn the digital world<br>
+[ MISSION 02 ] Protect systems & privacy<br>
+[ MISSION 03 ] Build something incredible<br>
+[ MISSION 04 ] Use knowledge responsibly
+</div>
+<p>The real power isn't breaking things.<br>
+It's understanding them, securing them,<br>
+and making the future better.</p>
+<div class="btns">
+<button onclick="prev()">← BACK</button>
+<button onclick="next()">NEXT →</button>
+</div>
+</section>
+
+<section class="page">
+<div class="small">04 / MIDNIGHT COUNTDOWN</div>
+<h2>THE CLOCK IS TICKING</h2>
+<h1>UNTIL MIDNIGHT</h1>
+<p>System unlocks at 00:00 Pakistan Standard Time.</p>
+
+<div class="countdown">
+<div class="timebox"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="timebox"><strong id="mins">00</strong><span>MINUTES</span></div>
+<div class="timebox"><strong id="secs">00</strong><span>SECONDS</span></div>
+</div>
+
+<p id="unlock">Waiting for midnight signal...</p>
+<div id="soundStatus">SOUND: READY — CLICK START TO ENABLE</div>
+
+<div class="btns">
+<button onclick="prev()">← BACK</button>
+<button onclick="next()">NEXT →</button>
+<button onclick="startSound()">♫ ENABLE SOUND</button>
+</div>
+</section>
+
+<section class="page">
+<div class="small">05 / FINAL ACCESS GRANTED</div>
+<h1 id="finalTitle">MIDNIGHT<br><span class="highlight">PROTOCOL.</span></h1>
+<p id="finalMessage">
+The system is ready.<br>
+The countdown is live.<br>
+A new chapter awaits ALIYAN.
+</p>
+<div class="terminal">
+> USER: ALIYAN<br>
+> BIRTH YEAR: 2011<br>
+> MODE: ETHICAL HACKER<br>
+> STATUS: UNSTOPPABLE CURIOSITY
+</div>
+<h2>WELCOME TO YOUR NEXT CHAPTER.</h2>
+<div class="btns">
+<button onclick="prev()">← BACK</button>
+<button onclick="restart()">RESTART SYSTEM ↻</button>
+<button onclick="toggleFull()">⛶ FULLSCREEN</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+<div id="pageNum">PAGE 01 / 05</div>
+<div>ENCRYPTED // LIVE</div>
+</footer>
+
+<script>
+// MATRIX BACKGROUND
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+let width,height,columns,drops;
+
+function setupMatrix(){
+width=canvas.width=window.innerWidth;
+height=canvas.height=window.innerHeight;
+columns=Math.floor(width/18);
+drops=Array(columns).fill(1);
+}
+
+function drawMatrix(){
+ctx.fillStyle="rgba(2,6,5,0.09)";
+ctx.fillRect(0,0,width,height);
+ctx.fillStyle="#00ff9c";
+ctx.font="14px monospace";
+
+for(let i=0;i<drops.length;i++){
+let text=Math.random()>0.5?"1":"0";
+ctx.fillText(text,i*18,drops[i]*18);
+if(drops[i]*18>height&&Math.random()>.975)drops[i]=0;
+drops[i]++;
+}
+}
+
+setupMatrix();
+window.addEventListener("resize",setupMatrix);
+setInterval(drawMatrix,50);
+
+// NAME CHECK
+function checkName(){
+const input=document.getElementById("username");
+const name=input.value.trim().toUpperCase();
+const msg=document.getElementById("welcomeMessage");
+const error=document.getElementById("welcomeError");
+
+if(!name){
+error.textContent="PLEASE ENTER YOUR NAME FIRST.";
+return;
+}
+
+error.textContent="";
+
+if(name==="AYESHA"){
+msg.innerHTML="<span style='color:#ff8acb'>My Favourite Mam 💖<br>Welcome, Mam Ayesha!<br>Aapka welcome bohat pyaara hai.</span>";
+}
+else if(name==="QASEEM"){
+msg.innerHTML="<span style='color:#ffd166'>Welcome Science ke Saste Scientist 😂<br>System ne tumhein pehchan liya!</span>";
+}
+else if(name==="NOUMAN"||name==="NOMAN"){
+msg.innerHTML="<span style='color:#00ff9c'>Welcome Upcoming Hacker 💻<br>Future cyber legend detected!</span>";
+}
+else if(name==="ALIYAN"){
+msg.innerHTML="<span style='color:#00ff9c'>Welcome Future Ethical Hacker ⚡<br>System Owner Identified.</span>";
+}
+else{
+msg.innerHTML="ACCESS GRANTED // WELCOME "+name;
+}
+
+setTimeout(()=>{
+document.getElementById("welcome").style.display="none";
+startSound();
+},1800);
+}
+
+// ENTER KEY
+document.getElementById("username").addEventListener("keydown",function(e){
+if(e.key==="Enter")checkName();
+});
+
+// NAVIGATION
+let current=0;
+const pages=document.querySelectorAll(".page");
+
+function showPage(){
+pages.forEach((p,i)=>p.classList.toggle("active",i===current));
+document.getElementById("pageNum").textContent=
+"PAGE "+String(current+1).padStart(2,"0")+" / 05";
+}
+
+function next(){
+current=Math.min(current+1,pages.length-1);
+showPage();
+}
+
+function prev(){
+current=Math.max(current-1,0);
+showPage();
+}
+
+function restart(){
+current=0;
+showPage();
+document.getElementById("welcome").style.display="flex";
+document.getElementById("username").value="";
+document.getElementById("welcomeMessage").innerHTML="";
+}
+
+// FULLSCREEN
+function toggleFull(){
+if(!document.fullscreenElement){
+document.documentElement.requestFullscreen?.();
+}else{
+document.exitFullscreen?.();
+}
+}
+
+// COUNTDOWN TO TONIGHT'S MIDNIGHT
+function updateTimer(){
+const target=new Date("2027-01-01T00:00:00+05:00").getTime();
+const now=Date.now();
+let distance=target-now;
+
+if(distance<=0){
+["days","hours","mins","secs"].forEach(id=>{
+document.getElementById(id).textContent="00";
+});
+document.getElementById("unlock").textContent="MIDNIGHT UNLOCKED // ACCESS GRANTED";
+document.getElementById("finalTitle").innerHTML="MIDNIGHT<br><span class='highlight'>UNLOCKED.</span>";
+document.getElementById("finalMessage").innerHTML=
+"12:00 AM reached.<br>Welcome to the new chapter, ALIYAN.";
+return;
+}
+
+const d=Math.floor(distance/86400000);
+const h=Math.floor((distance%86400000)/3600000);
+const m=Math.floor((distance%3600000)/60000);
+const s=Math.floor((distance%60000)/1000);
+
+document.getElementById("days").textContent=String(d).padStart(2,"0");
+document.getElementById("hours").textContent=String(h).padStart(2,"0");
+document.getElementById("mins").textContent=String(m).padStart(2,"0");
+document.getElementById("secs").textContent=String(s).padStart(2,"0");
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// SOFT DOOMSDAY TICK SOUND
+let audioCtx=null;
+let soundEnabled=false;
+
+function startSound(){
+if(soundEnabled)return;
+audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+audioCtx.resume();
+soundEnabled=true;
+tick();
+}
+
+function tick(){
+if(!soundEnabled||!audioCtx)return;
+
+const osc=audioCtx.createOscillator();
+const gain=audioCtx.createGain();
+
+osc.type="sine";
+osc.frequency.value=520;
+
+gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.035,audioCtx.currentTime+0.015);
+gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.11);
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime+0.12);
+
+setTimeout(tick,1000);
+}
+</script>
+
+</body>
+</html>
+s
